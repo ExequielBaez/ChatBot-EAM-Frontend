@@ -13,6 +13,7 @@
   "dependencies": {
     "@builderbot/bot": "1.4.1",
     "@builderbot/provider-baileys": "1.4.1",
+    "axios": "^1.6.0",
     "dayjs": "^1.11.20",
     "pino": "^10.3.1"
   },

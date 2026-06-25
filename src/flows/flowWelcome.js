@@ -10,7 +10,7 @@ import { getSaludo } from './utils/saludo.util.js'
 import { getNombre, setNombre } from './utils/nombre.util.js'
 import { iniciarTimerBasic, cancelarTimer } from './utils/timer.util.js'
 import { getRandomImage } from './utils/imagen.util.js'
-import { crearRegistroUsuario } from './utils/clienteApi.util.js';
+import { crearRegistroUsuario } from './utils/clienteapi.util.js';
 
 import dayjs from 'dayjs'
 
