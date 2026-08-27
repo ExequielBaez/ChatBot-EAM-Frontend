@@ -2,6 +2,8 @@ import { addKeyword } from '@builderbot/bot'
 import { iniciarTimer, cancelarTimer} from '../../../utils/timer.util.js'
 import {simulateTyping} from "../../../utils/delay.util.js"
 import flowFinal from '../../../flowFinal.js'
+import flowPaso3 from './flowPaso3.js'
+import flowWelcome from '../../../flowWelcome.js'
 
 export default addKeyword('4')
 .addAction(async (ctx, { provider }) => {
@@ -45,12 +47,12 @@ export default addKeyword('4')
            if (respuesta == 1){
             cancelarTimer(ctx); // Cancelamos el temporizador si el usuario responde                        
             console.log(`Timer cancelado, opcion recibida`);
-            return gotoFlow(require('./flowPaso3'),5)
+            return gotoFlow(flowPaso3,5)
                     }
            else if (respuesta == 2){
             cancelarTimer(ctx); // Cancelamos el temporizador si el usuario responde                        
             console.log(`Timer cancelado, opcion recibida`);
-            return gotoFlow(require('../../../flowWelcome'),7)
+            return gotoFlow(flowWelcome,7)
              } 
            else if (respuesta == 3)
             {

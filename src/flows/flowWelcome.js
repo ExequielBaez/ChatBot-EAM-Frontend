@@ -7,7 +7,7 @@ import flowOtrasConsultas from './OtrasConsultas/flowOtrasConsultas.js'
 
 import { simulateTyping } from './utils/delay.util.js'
 import { getSaludo } from './utils/saludo.util.js'
-import { getNombre, setNombre } from './utils/nombre.util.js'
+import { getNombre, setNombre, limpiarNombre } from './utils/nombre.util.js'
 import { iniciarTimerBasic, cancelarTimer } from './utils/timer.util.js'
 import { getRandomImage } from './utils/imagen.util.js'
 import { crearRegistroUsuario } from './utils/clienteAPI.util.js';
@@ -44,48 +44,42 @@ export default addKeyword(EVENTS.WELCOME)
         console.log(`🕒 Temporizador iniciado`)
     })
 
-    .addAnswer(
-        'Por favor escribí tu nombre para poder brindarte una atención más personalizada.',
-        { capture: true },
-        async (ctx) => {
-
-            let nombre = ctx.body
-            let userId = ctx.from
-
-            if (ctx.message?.hasMedia || !/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s\-_']+$/.test(nombre)) {
-                nombre = "Candidato/a"
-            } else {
-                nombre = nombre
-                    .toLowerCase()
-                    .split(' ')
-                    .filter(p => p.trim() !== '')
-                    .map(p => p[0].toUpperCase() + p.slice(1))
-                    .join(' ')
-            }
-
-            if (nombre.length > 0) {
-                cancelarTimer(ctx)
-                console.log(`Timer cancelado, nombre recibido`)
-            }
-
-            setNombre(userId, nombre)
+    // ✅ OBTENER Y GUARDAR EL NOMBRE
+    .addAction(async (ctx) => {
+        const userId = ctx.from
+        
+        // Intentar obtener el nombre del contacto
+        let nombre = ctx?.pushName || ctx?.name || ctx?.notifyName || ctx?.verifiedName || null
+        
+        // Si no hay nombre, usar "Candidato/a"
+        if (!nombre || nombre.trim() === '') {
+            nombre = "Candidato/a"
+            console.log(`⚠️ No se encontró nombre para ${userId}, usando "Candidato/a"`)
+        } else {
+            // Solo limpiar si NO es "Candidato/a"
+            nombre = limpiarNombre(nombre)
+            console.log(`👤 Nombre del contacto: ${nombre} (ID: ${userId})`)
         }
-    )
+        
+        // 4. Guardar el nombre
+        setNombre(userId, nombre)
+        
+        // Cancelar el timer ya que tenemos el nombre
+        cancelarTimer(ctx)
+        console.log(`⏰ Timer cancelado, nombre obtenido automáticamente`)
+    })
 
     .addAction(async (ctx, { flowDynamic }) => {
         const userId = ctx.from
         const hora = dayjs().hour()
-
-        let saludo = "Hola"
-
-        if (hora >= 6 && hora < 12) saludo = "¡Buenos días"
-        else if (hora < 20) saludo = "¡Buenas tardes"
-        else saludo = "¡Buenas noches"
+        const saludo = getSaludo()
 
         await flowDynamic([{
             body: `${saludo} ${getNombre(userId)}!\nEs un gusto poder brindarte toda la información que necesites.`
         }])
     })
+
+    
 
     .addAction(async (ctx, { provider }) => {
         const jid = ctx?.key?.remoteJid

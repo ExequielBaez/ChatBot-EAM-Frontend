@@ -46,7 +46,7 @@ const main = async () => {
     const adapterFlow = createFlow([flowWelcome, flowEncuesta])
 
     const adapterProvider = createProvider(Provider, {
-        version: [2,3000,1037076227],
+        version: [2,3000,1045969508],
         syncFullHistory: false, // 👈 importante    
         logger        
     })

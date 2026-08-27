@@ -7,6 +7,7 @@ import flowCalificacionesP3 from './flowCalificacionesP3.js'
 import { iniciarTimer, cancelarTimer} from '../../../utils/timer.util.js'
 import {simulateTyping} from "../../../utils/delay.util.js"
 import { getNombre } from '../../../utils/nombre.util.js'
+import flowIngreso from '../flowIngreso.js'
 
 export default addKeyword('6')
 .addAction(async (ctx, { provider }) => {
@@ -73,7 +74,7 @@ export default addKeyword('6')
                 console.log ('valor = ', ctx.body)
                 cancelarTimer(ctx); // Cancelamos el temporizador si el usuario responde                        
                 console.log(`Timer cancelado, opcion recibida`);
-                return gotoFlow(require('../flowIngreso'))
+                return gotoFlow(flowIngreso)
                
             }
 
